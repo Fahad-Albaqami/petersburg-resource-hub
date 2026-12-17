@@ -12,6 +12,14 @@ I first built this in 2022 as my senior project for my Computer Science degree a
 - **Members** can create an account, sign in and see their profile.
 - **Admins** read contact messages, add, edit and delete resources (with pictures), and choose who else is an admin. They can also start a listing from a website address: the crawler suggests the name, description, phone, email and street address, and the admin checks them before adding it.
 
+## How to run it
+
+```sh
+docker compose up --build
+```
+
+Then open http://localhost:8080.
+
 ## What changed from 2022
 
 | 2022 version | This version |
@@ -31,7 +39,7 @@ I first built this in 2022 as my senior project for my Computer Science degree a
 
 ## How it is built
 
-Plain PHP 8.3 with no framework, so each part is easy to see.
+PHP 8.3 and MySQL, with no framework.
 
 ```
 public/       The only folder the web server shares. index.php receives every request.
@@ -45,7 +53,7 @@ tests/        Each test sends a request through the whole app
 
 ## Tests
 
-Automated tests run on every change, on both MySQL and SQLite. They also check that the Docker version starts. `tests/OldSecurityHolesTest.php` covers the security problems listed above.
+Automated tests run on every change with GitHub Actions, on both MySQL and SQLite.
 
 ## Credits
 
