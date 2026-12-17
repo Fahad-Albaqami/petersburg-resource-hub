@@ -12,30 +12,6 @@ I first built this in 2022 as my senior project for my Computer Science degree a
 - **Members** can create an account, sign in and see their profile.
 - **Admins** read contact messages, add, edit and delete resources (with pictures), and choose who else is an admin. They can also start a listing from a website address: the crawler suggests the name, description, phone, email and street address, and the admin checks them before adding it.
 
-![The admin page that lists resources](docs/admin.png)
-
-## Run it
-
-With Docker:
-
-```sh
-docker compose up --build
-```
-
-Open http://localhost:8080. To create your admin account, run this in a second terminal:
-
-```sh
-docker compose exec app php bin/create-admin.php
-```
-
-Without Docker, you need PHP 8.3 with the `curl`, `dom`, `gd`, `mbstring` and `pdo_sqlite` extensions. This uses a small SQLite file instead of MySQL:
-
-```sh
-php bin/setup.php
-php bin/create-admin.php
-php -S localhost:8080 -t public public/index.php
-```
-
 ## What changed from 2022
 
 | 2022 version | This version |
@@ -69,25 +45,10 @@ tests/        Each test sends a request through the whole app
 
 ## Tests
 
-```sh
-composer install
-composer test
-```
-
-The tests use SQLite in memory. Set `TEST_DB_DSN`, `TEST_DB_USER` and `TEST_DB_PASSWORD` to run them on MySQL, using an empty database because the tests delete its tables. GitHub Actions runs both, and checks that the Docker version starts.
-
-`tests/OldSecurityHolesTest.php` covers the security problems listed above.
-
-## Before putting it online
-
-- Use HTTPS, and set your own `DB_PASSWORD` (see `.env.example`).
-- Check every listing. The sample details were looked up in December 2026 and can go out of date.
-- Behind a proxy, configure the web server to pass on the visitor's real IP address. The sign-in and contact limits depend on it.
-- The crawler finds US phone numbers and Virginia street addresses. It does not run JavaScript, so it finds little on sites that need it.
-- There is no password reset by email yet.
+Automated tests run on every change, on both MySQL and SQLite. They also check that the Docker version starts. `tests/OldSecurityHolesTest.php` covers the security problems listed above.
 
 ## Credits
 
 Fonts: [Zilla Slab](https://fonts.google.com/specimen/Zilla+Slab) and [Public Sans](https://public-sans.digital.gov), both under the SIL Open Font License (copies in `public/assets/fonts`).
 
-This is an independent student project. It is not run by the City of Petersburg or by any organization it lists.
+This is an independent student project. It is not run by the City of Petersburg or by any organization it lists. The listings are samples from December 2026 and may be out of date.
