@@ -29,6 +29,16 @@ final class PublicPagesTest extends SiteTestCase
         self::assertStringContainsString('1 result', $body);
     }
 
+    public function testEveryCategoryHasItsPicture(): void
+    {
+        foreach (Category::cases() as $category) {
+            $path = "/assets/img/scenes/$category->value.svg";
+            self::assertFileExists(dirname(__DIR__) . "/public$path");
+            self::assertStringContainsString($path, $this->get('/resources', ['category' => $category->value])->body);
+        }
+        self::assertStringNotContainsString('/scenes/', $this->get('/resources')->body);
+    }
+
     public function testPercentSignIsSearchedLiterally(): void
     {
         $this->addResource(['title' => 'Plain']);

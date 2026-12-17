@@ -88,6 +88,10 @@ a { color: #1c5a8c; text-underline-offset: 0.18em; }
 .filters a[aria-current] { background: var(--kind); color: #fff; }
 .count { color: var(--soft); }
 
+/* Category picture beside the heading */
+.intro { display: grid; grid-template-columns: 1fr minmax(0, 25rem); gap: 1.5rem 3rem; align-items: center; }
+.intro img { display: block; width: 100%; height: auto; }
+
 /* Listings */
 .listing, .rows { list-style: none; padding: 0; margin: 1.25rem 0 2rem; }
 .listing li { display: grid; gap: 0.5rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
@@ -144,6 +148,8 @@ div.notice ul { margin: 0.5rem 0 0; padding-left: 1.2rem; font-weight: 400; over
   .house svg { padding-inline: 0.4rem; }
   .house span { background: #b4bfc6; }
   .street li:nth-child(n+4) { padding-top: 1.25rem; }
+  .intro { grid-template-columns: 1fr; gap: 0.5rem; }
+  .intro img { order: -1; }
   .listing .has-photo { grid-template-columns: 1fr; }
   .listing img { order: -1; aspect-ratio: 16 / 9; }
   .rows li { flex-direction: column; gap: 0.6rem; }

@@ -1,6 +1,11 @@
 <?php use App\Data\Category; ?>
-<h1><?= e($title) ?></h1>
-<?= $part('search') ?>
+<div class="intro">
+  <div>
+    <h1><?= e($title) ?></h1>
+    <?= $part('search') ?>
+  </div>
+  <?php if ($category !== null): ?><img src="/assets/img/scenes/<?= e($category->value) ?>.svg" alt="" width="480" height="300"><?php endif ?>
+</div>
 <nav class="filters" aria-label="Kinds of help">
   <?php $query = $words === '' ? [] : ['q' => $words]; ?>
   <a href="/resources<?= $query ? '?' . e(http_build_query($query)) : '' ?>"<?= $category === null ? ' aria-current="true"' : '' ?>>All</a>
