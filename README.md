@@ -2,7 +2,7 @@
 
 A website that helps people in Petersburg, Virginia find food, housing, health care, money help, jobs and places to volunteer.
 
-I first built this in 2022 as my senior project for my Computer Science degree at Virginia State University. The idea came from my professor; the code and documents were mine. In December 2026 I rebuilt it in modern PHP with the help of Claude, an AI assistant, to fix its security problems and finish the parts that were incomplete.
+I first built this in 2022 as my senior project for my Computer Science degree at Virginia State University. In December 2026 I rebuilt it in modern PHP with the help of Claude, an AI assistant, to fix its security problems and finish the parts that were incomplete.
 
 ![The home page: a street of six colored rowhouses, one for each kind of help](docs/home.png)
 
