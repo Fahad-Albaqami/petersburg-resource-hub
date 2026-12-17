@@ -1,0 +1,47 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: hub_test
+          MYSQL_USER: hub
+          MYSQL_PASSWORD: hub-test-only
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uhub -phub-test-only"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: curl, dom, gd, mbstring, pdo_mysql, pdo_sqlite
+      - run: composer install --no-interaction --no-progress
+      - name: Tests on SQLite
+        run: vendor/bin/phpunit
+      - name: Tests on MySQL
+        run: vendor/bin/phpunit
+        env:
+          TEST_DB_DSN: mysql:host=127.0.0.1;dbname=hub_test;charset=utf8mb4
+          TEST_DB_USER: hub
+          TEST_DB_PASSWORD: hub-test-only
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach
+      - name: The site answers
+        run: curl --fail --silent --retry 40 --retry-delay 2 --retry-all-errors http://localhost:8080/resources | grep "CommonHelp"
+      - if: failure()
+        run: docker compose logs

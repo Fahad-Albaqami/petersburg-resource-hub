@@ -1,0 +1,6 @@
+.git
+.github
+.env
+tests
+var/*.sqlite
+public/uploads/*.jpg
